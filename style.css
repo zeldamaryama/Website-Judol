@@ -1,0 +1,236 @@
+/* ====================
+   RESET & GLOBAL STYLES
+   ==================== */
+:root {
+    --primary-color: #e86a6a;
+    --background-color: #fceeee;
+    --text-color: #4f4f4f;
+    --heading-color: #d15a5a;
+    --white-color: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-color);
+    line-height: 1.6;
+    /* PERUBAHAN: Latar belakang diubah menjadi gradasi/ombre */
+    background-image: linear-gradient(to bottom, var(--white-color), var(--background-color));
+    background-attachment: fixed; /* Membuat gradasi tetap saat di-scroll */
+    background-repeat: no-repeat;
+    min-height: 100vh;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 25px;
+}
+
+h1, h2, h3 {
+    color: var(--heading-color);
+    font-weight: 600;
+}
+
+h2 {
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+section {
+    padding: 60px 0;
+}
+
+/* ====================
+   HEADER & NAVIGATION
+   ==================== */
+header {
+    /* PERUBAHAN: Background dan style lain dihapus dari sini */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 20px 0; /* Memberi jarak dari atas layar */
+    width: 100%;
+}
+
+/* PERUBAHAN: Style (warna, border, shadow) dipindahkan ke NAV */
+header nav {
+    background-color: var(--primary-color);
+    border-radius: 30px; /* Dibuat melengkung di semua sisi */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    padding: 10px 30px; /* Padding internal untuk konten navigasi */
+    
+    /* Properti flexbox dari nav sebelumnya tetap dipertahankan */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+nav .logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--white-color);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li a {
+    color: var(--white-color);
+    text-decoration: none;
+    margin-left: 30px;
+    font-weight: 600;
+    transition: opacity 0.3s;
+}
+
+nav ul li a:hover {
+    opacity: 0.8;
+}
+
+/* ====================
+   HERO SECTION
+   ==================== */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 40px; /* Disesuaikan karena header sudah ada padding */
+    padding-bottom: 80px;
+    gap: 40px;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.hero-text h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.hero-text p {
+    font-size: 1.2rem;
+}
+
+.hero-image {
+    flex: 0.8;
+    text-align: center;
+}
+
+.hero-image img {
+    max-width: 300px;
+    width: 100%;
+}
+
+/* ====================
+   CONTENT SECTIONS (BAHAYA & PENCEGAHAN)
+   ==================== */
+.content-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.content-card {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.content-card .card-icon {
+    flex-shrink: 0;
+}
+
+.content-card .card-icon img {
+    width: 100px;
+}
+
+.content-card .card-text h3 {
+    margin-bottom: 10px;
+    font-size: 1.4rem;
+}
+
+/* Layout variations for cards */
+.content-card.icon-right {
+    flex-direction: row-reverse;
+    text-align: left;
+}
+
+.content-card.icon-left {
+    flex-direction: row;
+    text-align: left;
+}
+
+/* ====================
+   CONTACT SECTION
+   ==================== */
+.contact {
+    padding-bottom: 60px;
+}
+
+.contact h2 {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.contact-item {
+    margin-bottom: 15px;
+}
+
+.contact-item a {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--text-color);
+    transition: opacity 0.3s;
+}
+
+.contact-item a:hover {
+    opacity: 0.7;
+}
+
+.contact-item img {
+    width: 32px;
+}
+
+/* ====================
+   RESPONSIVE DESIGN
+   ==================== */
+@media (max-width: 768px) {
+    h2 { font-size: 1.8rem; }
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero-text h1 { font-size: 2.5rem; }
+
+    .content-card, .content-card.icon-right, .content-card.icon-left {
+        flex-direction: column;
+        text-align: center;
+    }
+    .content-card .card-icon img { width: 80px; }
+    
+    header nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+    nav ul li a { margin: 0 15px; }
+}
